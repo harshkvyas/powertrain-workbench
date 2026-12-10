@@ -2,6 +2,8 @@
 
 Swap engines, trace their connections, and compare what changes. The workbench models seven example architectures in a shared 3D and schematic editor. Each completed test saves its layout, inputs and outputs in the browser notebook.
 
+[Try the live demo](https://harshkapilvyas-portfolio.vercel.app/engineering/powertrain-workbench/index.html)
+
 ## Try a component swap
 
 1. Choose **Combustion**, select the **Inline-four engine**, and run **Test network and save**.
