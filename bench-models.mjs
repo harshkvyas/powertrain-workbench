@@ -268,8 +268,8 @@ const builders = {
   inlet: jetModule, compressor: jetModule, compressorHigh: jetModule,
   combustor: jetModule, turbine: jetModule, nozzle: jetModule,
   fuel: vessel, h2: vessel, i4: engine, v8: engine, diesel: engine, h2ice: engine,
-  rotary: rotaryEngine, generator: electricMachine, motor: electricMachine,
-  battery: enclosure, inverter: enclosure, bus: enclosure, combine: gearCase,
+  rotary: rotaryEngine, generator: electricMachine, motor: electricMachine, motorHighEfficiency: electricMachine,
+  battery: enclosure, inverter: enclosure, inverterLowLoss: enclosure, bus: enclosure, combine: gearCase,
   gearbox: gearCase, wheels: wheelLoad, fuelcell: fuelCell, radiator,
   shaft: link, duct: link, hose: link,
 };

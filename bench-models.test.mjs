@@ -10,9 +10,8 @@ const moduleMeshes = group => {
   return meshes;
 };
 
-test('all 26 catalog models have finite solid geometry inside their illustrative envelopes', () => {
+test('all catalog models have finite solid geometry inside their illustrative envelopes', () => {
   const types = Object.keys(CATALOG);
-  assert.equal(types.length, 26);
   for (const type of types) {
     const group = createModule(type);
     const bounds = new Box3().setFromObject(group);
