@@ -1,0 +1,641 @@
+{
+  "schema": "powertrain-workbench-example-runs-1",
+  "summary": "Five real browser model runs using assumed parameters. Run order: inline four, rotary, diesel, original turbojet compressor, high-ratio turbojet compressor.",
+  "runs": [
+    {
+      "id": "example-1",
+      "kind": "Combustion",
+      "inputs": {
+        "architecture": "ice",
+        "fuelKW": 700,
+        "batteryKW": 0,
+        "engineEta": 0.32,
+        "generatorEta": 0.94,
+        "inverterEta": 0.97,
+        "motorEta": 0.94,
+        "gearEta": 0.96,
+        "fuelCellEta": 0.52,
+        "ratio": 4,
+        "pressureRatio": 8,
+        "compressorEta": 0.82,
+        "turbineInletK": 1250,
+        "turbineEta": 0.86,
+        "nozzleEta": 0.95
+      },
+      "result": {
+        "valid": true,
+        "errors": [],
+        "inputKW": 700,
+        "wheelKW": 215.04,
+        "lossKW": 484.96000000000004,
+        "energyResidualKW": 0,
+        "details": {
+          "engineKW": 224,
+          "generatorKW": 0,
+          "fuelCellKW": 0,
+          "dcBusKW": 0,
+          "inverterKW": 0,
+          "motorKW": 0,
+          "mechanicalKW": 224,
+          "losses": {
+            "engineKW": 476,
+            "inverterKW": 0,
+            "motorKW": 0,
+            "gearKW": 8.960000000000008
+          }
+        }
+      },
+      "graph": {
+        "architecture": "ice",
+        "nodes": [
+          {
+            "id": "fuel",
+            "type": "fuel",
+            "col": 0,
+            "row": 0
+          },
+          {
+            "id": "engine",
+            "type": "i4",
+            "col": 1,
+            "row": 0
+          },
+          {
+            "id": "gear",
+            "type": "gearbox",
+            "col": 3,
+            "row": 0
+          },
+          {
+            "id": "load",
+            "type": "wheels",
+            "col": 4,
+            "row": 0
+          }
+        ],
+        "edges": [
+          {
+            "id": "e0",
+            "from": "fuel",
+            "out": "fuelOut",
+            "to": "engine",
+            "in": "fuelIn"
+          },
+          {
+            "id": "e1",
+            "from": "engine",
+            "out": "shaftOut",
+            "to": "gear",
+            "in": "shaftIn"
+          },
+          {
+            "id": "e2",
+            "from": "gear",
+            "out": "shaftOut",
+            "to": "load",
+            "in": "shaftIn"
+          }
+        ]
+      },
+      "model": "constant-efficiency power network v1"
+    },
+    {
+      "id": "example-2",
+      "kind": "Combustion",
+      "inputs": {
+        "architecture": "ice",
+        "fuelKW": 700,
+        "batteryKW": 0,
+        "engineEta": 0.25,
+        "generatorEta": 0.94,
+        "inverterEta": 0.97,
+        "motorEta": 0.94,
+        "gearEta": 0.96,
+        "fuelCellEta": 0.52,
+        "ratio": 4,
+        "pressureRatio": 8,
+        "compressorEta": 0.82,
+        "turbineInletK": 1250,
+        "turbineEta": 0.86,
+        "nozzleEta": 0.95
+      },
+      "result": {
+        "valid": true,
+        "errors": [],
+        "inputKW": 700,
+        "wheelKW": 168,
+        "lossKW": 532,
+        "energyResidualKW": 0,
+        "details": {
+          "engineKW": 175,
+          "generatorKW": 0,
+          "fuelCellKW": 0,
+          "dcBusKW": 0,
+          "inverterKW": 0,
+          "motorKW": 0,
+          "mechanicalKW": 175,
+          "losses": {
+            "engineKW": 525,
+            "inverterKW": 0,
+            "motorKW": 0,
+            "gearKW": 7
+          }
+        }
+      },
+      "graph": {
+        "architecture": "ice",
+        "nodes": [
+          {
+            "id": "fuel",
+            "type": "fuel",
+            "col": 0,
+            "row": 0
+          },
+          {
+            "id": "engine",
+            "type": "rotary",
+            "col": 1,
+            "row": 0
+          },
+          {
+            "id": "gear",
+            "type": "gearbox",
+            "col": 3,
+            "row": 0
+          },
+          {
+            "id": "load",
+            "type": "wheels",
+            "col": 4,
+            "row": 0
+          }
+        ],
+        "edges": [
+          {
+            "id": "e0",
+            "from": "fuel",
+            "out": "fuelOut",
+            "to": "engine",
+            "in": "fuelIn"
+          },
+          {
+            "id": "e1",
+            "from": "engine",
+            "out": "shaftOut",
+            "to": "gear",
+            "in": "shaftIn"
+          },
+          {
+            "id": "e2",
+            "from": "gear",
+            "out": "shaftOut",
+            "to": "load",
+            "in": "shaftIn"
+          }
+        ]
+      },
+      "model": "constant-efficiency power network v1"
+    },
+    {
+      "id": "example-3",
+      "kind": "Combustion",
+      "inputs": {
+        "architecture": "ice",
+        "fuelKW": 700,
+        "batteryKW": 0,
+        "engineEta": 0.4,
+        "generatorEta": 0.94,
+        "inverterEta": 0.97,
+        "motorEta": 0.94,
+        "gearEta": 0.96,
+        "fuelCellEta": 0.52,
+        "ratio": 4,
+        "pressureRatio": 8,
+        "compressorEta": 0.82,
+        "turbineInletK": 1250,
+        "turbineEta": 0.86,
+        "nozzleEta": 0.95
+      },
+      "result": {
+        "valid": true,
+        "errors": [],
+        "inputKW": 700,
+        "wheelKW": 268.8,
+        "lossKW": 431.2,
+        "energyResidualKW": 0,
+        "details": {
+          "engineKW": 280,
+          "generatorKW": 0,
+          "fuelCellKW": 0,
+          "dcBusKW": 0,
+          "inverterKW": 0,
+          "motorKW": 0,
+          "mechanicalKW": 280,
+          "losses": {
+            "engineKW": 420,
+            "inverterKW": 0,
+            "motorKW": 0,
+            "gearKW": 11.199999999999989
+          }
+        }
+      },
+      "graph": {
+        "architecture": "ice",
+        "nodes": [
+          {
+            "id": "fuel",
+            "type": "fuel",
+            "col": 0,
+            "row": 0
+          },
+          {
+            "id": "engine",
+            "type": "diesel",
+            "col": 1,
+            "row": 0
+          },
+          {
+            "id": "gear",
+            "type": "gearbox",
+            "col": 3,
+            "row": 0
+          },
+          {
+            "id": "load",
+            "type": "wheels",
+            "col": 4,
+            "row": 0
+          }
+        ],
+        "edges": [
+          {
+            "id": "e0",
+            "from": "fuel",
+            "out": "fuelOut",
+            "to": "engine",
+            "in": "fuelIn"
+          },
+          {
+            "id": "e1",
+            "from": "engine",
+            "out": "shaftOut",
+            "to": "gear",
+            "in": "shaftIn"
+          },
+          {
+            "id": "e2",
+            "from": "gear",
+            "out": "shaftOut",
+            "to": "load",
+            "in": "shaftIn"
+          }
+        ]
+      },
+      "model": "constant-efficiency power network v1"
+    },
+    {
+      "id": "example-4",
+      "kind": "Turbojet",
+      "inputs": {
+        "massFlowKgS": 8,
+        "pressureRatio": 8,
+        "turbineInletK": 1250,
+        "ambientK": 288.15,
+        "ambientPa": 101325,
+        "flightSpeedMS": 0,
+        "compressorEta": 0.82,
+        "turbineEta": 0.86,
+        "nozzleEta": 0.95,
+        "combustorEta": 0.98,
+        "pressureRecovery": 0.95,
+        "mechanicalEta": 0.98,
+        "fuelLHV": 43000000
+      },
+      "result": {
+        "valid": true,
+        "errors": [],
+        "warnings": [
+          "Educational constant-property cycle, not CFD or a rated engine. No component maps, cooling bleed, surge, materials, or structural validation."
+        ],
+        "stations": [
+          {
+            "name": "Ambient · static",
+            "TK": 288.15,
+            "Pa": 101325
+          },
+          {
+            "name": "Inlet · total",
+            "TK": 288.15,
+            "Pa": 101325
+          },
+          {
+            "name": "Compressor · total",
+            "TK": 573.2945703844991,
+            "Pa": 810600
+          },
+          {
+            "name": "Combustor · total",
+            "TK": 1250,
+            "Pa": 770070
+          },
+          {
+            "name": "Turbine · total",
+            "TK": 963.7946516894958,
+            "Pa": 260600.01133219397
+          },
+          {
+            "name": "Nozzle exit · static",
+            "TK": 803.1622097412466,
+            "Pa": 132664.56525972145
+          }
+        ],
+        "thrustN": 5399.761987345282,
+        "fuelKgS": 0.13300936683978085,
+        "compressorKW": 2291.421767609835,
+        "turbineKW": 2338.185477152893,
+        "jetPowerKW": 1312.304068180884,
+        "heatInputKW": 5719.4027741105765,
+        "energyResidualKW": -3.268496584496461e-13,
+        "nozzleChoked": true,
+        "exitVelocityMS": 568.0762060446052,
+        "exitAreaM2": 0.024875676354951175,
+        "exitMach": 1,
+        "pressureThrustN": 779.5928825057022,
+        "exhaustThermalKW": 4245.946940904423,
+        "combustorLossKW": 114.38805548221163,
+        "mechanicalLossKW": 46.763709543057715
+      },
+      "graph": {
+        "architecture": "jet",
+        "nodes": [
+          {
+            "id": "intake",
+            "type": "inlet",
+            "col": 0,
+            "row": 0
+          },
+          {
+            "id": "comp",
+            "type": "compressor",
+            "col": 1,
+            "row": 0
+          },
+          {
+            "id": "burn",
+            "type": "combustor",
+            "col": 2,
+            "row": 0
+          },
+          {
+            "id": "turb",
+            "type": "turbine",
+            "col": 3,
+            "row": 0
+          },
+          {
+            "id": "exit",
+            "type": "nozzle",
+            "col": 4,
+            "row": 0
+          },
+          {
+            "id": "fuel",
+            "type": "fuel",
+            "col": 1,
+            "row": 1
+          },
+          {
+            "id": "spool",
+            "type": "shaft",
+            "col": 3,
+            "row": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e0",
+            "from": "intake",
+            "out": "airOut",
+            "to": "comp",
+            "in": "airIn"
+          },
+          {
+            "id": "e1",
+            "from": "comp",
+            "out": "airOut",
+            "to": "burn",
+            "in": "airIn"
+          },
+          {
+            "id": "e2",
+            "from": "burn",
+            "out": "airOut",
+            "to": "turb",
+            "in": "airIn"
+          },
+          {
+            "id": "e3",
+            "from": "turb",
+            "out": "airOut",
+            "to": "exit",
+            "in": "airIn"
+          },
+          {
+            "id": "e4",
+            "from": "fuel",
+            "out": "fuelOut",
+            "to": "burn",
+            "in": "fuelIn"
+          },
+          {
+            "id": "e5",
+            "from": "turb",
+            "out": "shaftOut",
+            "to": "spool",
+            "in": "shaftIn"
+          },
+          {
+            "id": "e6",
+            "from": "spool",
+            "out": "shaftOut",
+            "to": "comp",
+            "in": "shaftIn"
+          }
+        ]
+      },
+      "model": "constant-cp single-spool cycle v1"
+    },
+    {
+      "id": "example-5",
+      "kind": "Turbojet",
+      "inputs": {
+        "massFlowKgS": 8,
+        "pressureRatio": 12,
+        "turbineInletK": 1250,
+        "ambientK": 288.15,
+        "ambientPa": 101325,
+        "flightSpeedMS": 0,
+        "compressorEta": 0.84,
+        "turbineEta": 0.86,
+        "nozzleEta": 0.95,
+        "combustorEta": 0.98,
+        "pressureRecovery": 0.95,
+        "mechanicalEta": 0.98,
+        "fuelLHV": 43000000
+      },
+      "result": {
+        "valid": true,
+        "errors": [],
+        "warnings": [
+          "Educational constant-property cycle, not CFD or a rated engine. No component maps, cooling bleed, surge, materials, or structural validation."
+        ],
+        "stations": [
+          {
+            "name": "Ambient · static",
+            "TK": 288.15,
+            "Pa": 101325
+          },
+          {
+            "name": "Inlet · total",
+            "TK": 288.15,
+            "Pa": 101325
+          },
+          {
+            "name": "Compressor · total",
+            "TK": 642.8273206812681,
+            "Pa": 1215900
+          },
+          {
+            "name": "Combustor · total",
+            "TK": 1250,
+            "Pa": 1155105
+          },
+          {
+            "name": "Turbine · total",
+            "TK": 893.4039947740287,
+            "Pa": 281826.88730713906
+          },
+          {
+            "name": "Nozzle exit · static",
+            "TK": 744.5033289783573,
+            "Pa": 143470.60574545426
+          }
+        ],
+        "thrustN": 5372.5740575372,
+        "fuelKgS": 0.11934240528332228,
+        "compressorKW": 2850.186948994671,
+        "turbineKW": 2908.354029586399,
+        "jetPowerKW": 1214.4158796745785,
+        "heatInputKW": 5131.723427182857,
+        "energyResidualKW": -2.5863755581667647e-12,
+        "nozzleChoked": true,
+        "exitVelocityMS": 546.9382392770722,
+        "exitAreaM2": 0.022108953040836845,
+        "exitMach": 0.9999999999999998,
+        "pressureThrustN": 931.7952183038718,
+        "exhaustThermalKW": 3756.505998372896,
+        "combustorLossKW": 102.63446854365723,
+        "mechanicalLossKW": 58.16708059172798
+      },
+      "graph": {
+        "architecture": "jet",
+        "nodes": [
+          {
+            "id": "intake",
+            "type": "inlet",
+            "col": 0,
+            "row": 0
+          },
+          {
+            "id": "comp",
+            "type": "compressorHigh",
+            "col": 1,
+            "row": 0
+          },
+          {
+            "id": "burn",
+            "type": "combustor",
+            "col": 2,
+            "row": 0
+          },
+          {
+            "id": "turb",
+            "type": "turbine",
+            "col": 3,
+            "row": 0
+          },
+          {
+            "id": "exit",
+            "type": "nozzle",
+            "col": 4,
+            "row": 0
+          },
+          {
+            "id": "fuel",
+            "type": "fuel",
+            "col": 1,
+            "row": 1
+          },
+          {
+            "id": "spool",
+            "type": "shaft",
+            "col": 3,
+            "row": 1
+          }
+        ],
+        "edges": [
+          {
+            "id": "e0",
+            "from": "intake",
+            "out": "airOut",
+            "to": "comp",
+            "in": "airIn"
+          },
+          {
+            "id": "e1",
+            "from": "comp",
+            "out": "airOut",
+            "to": "burn",
+            "in": "airIn"
+          },
+          {
+            "id": "e2",
+            "from": "burn",
+            "out": "airOut",
+            "to": "turb",
+            "in": "airIn"
+          },
+          {
+            "id": "e3",
+            "from": "turb",
+            "out": "airOut",
+            "to": "exit",
+            "in": "airIn"
+          },
+          {
+            "id": "e4",
+            "from": "fuel",
+            "out": "fuelOut",
+            "to": "burn",
+            "in": "fuelIn"
+          },
+          {
+            "id": "e5",
+            "from": "turb",
+            "out": "shaftOut",
+            "to": "spool",
+            "in": "shaftIn"
+          },
+          {
+            "id": "e6",
+            "from": "spool",
+            "out": "shaftOut",
+            "to": "comp",
+            "in": "shaftIn"
+          }
+        ]
+      },
+      "model": "constant-cp single-spool cycle v1"
+    }
+  ]
+}

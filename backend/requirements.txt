@@ -1,0 +1,4 @@
+# Dependencies for the optional component experiments.
+cantera==3.2.0
+CoolProp==8.0.0
+pybamm==26.10.0.0

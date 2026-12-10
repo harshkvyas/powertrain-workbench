@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f3ed"><title>Powertrain Workbench</title><link rel="stylesheet" href="style.css"></head>
+<body>
+  <header class="topbar"><a class="brand" href="./"><span class="brand-text">Powertrain Workbench</span></a><div class="top-meta"><span class="status-dot"></span><span id="server-status">Browser models ready</span><button id="theme" class="icon-button" aria-label="Switch light or dark theme">◐</button></div></header>
+  <div class="workspace">
+    <aside class="navigation">
+      <nav aria-label="Workbench sections">
+        <button data-view="assembly" class="active">Assembly bench</button>
+        <button data-view="cycle">Cycle analysis</button>
+        <button data-view="lab">Component lab</button>
+        <button data-view="history">Run notebook <i id="run-count">0</i></button>
+      </nav>
+      <div class="nav-footer"><a href="https://github.com/harshkvyas/powertrain-workbench" target="_blank" rel="noopener">Source and setup ↗</a></div>
+    </aside>
+    <main>
+      <section id="view-assembly" class="view">
+        <div class="page-heading"><div><h1>Assembly bench</h1><p>Choose an architecture, swap modules or reroute connections, then run a test.</p></div><button class="primary" id="run-network">Test network and save</button></div>
+        <div id="topology-bench">
+        <div class="bench-toolbar"><label>Architecture <select id="architecture"></select></label><button id="reset-layout" class="small-button">Reset this layout</button><button id="clear-connections" class="small-button">Unlatch all</button><span id="graph-status" class="badge"></span></div>
+        <p class="scope-note">The schematic and 3D views share the same connection graph. Use compatible ports to test energy flow.</p>
+        <div class="bench-presentation"><div class="segmented" aria-label="Assembly presentation"><button id="bench-view-3d" class="active" aria-pressed="true">3D assembly</button><button id="bench-view-2d" aria-pressed="false">Schematic</button></div></div>
+        <div class="bench-layout"><aside class="parts-library"><div class="panel-title">PARTS DRAWER <span id="part-count"></span></div><label class="search-label"><input id="part-search" placeholder="Find an engine, tube, motor…" aria-label="Search parts"></label><div id="parts-list"></div></aside><div class="board-column">
+          <section id="bench-3d-panel" class="bench-3d-panel" aria-label="3D assembly editor">
+            <div class="bench-3d-toolbar"><div class="segmented"><button id="bench-tool-orbit" class="active" aria-pressed="true">Orbit</button><button id="bench-tool-move" aria-pressed="false">Move parts</button></div><div class="camera-tools"><button id="bench-camera-iso" title="Isometric camera">Iso</button><button id="bench-camera-top" title="Top camera">Top</button><button id="bench-camera-front" title="Front camera">Front</button><button id="bench-zoom-in" aria-label="Zoom in">＋</button><button id="bench-zoom-out" aria-label="Zoom out">−</button></div></div>
+            <div id="bench-3d-host"><p class="loading-figure">Preparing the 3D bench…</p></div>
+            <div id="bench-3d-status" class="bench-3d-status" role="status">Drag empty space to orbit · scroll to zoom</div>
+            <div id="bench-3d-roster" class="bench-3d-roster" aria-label="Select a module in the 3D assembly"></div>
+          </section>
+          <div id="bench-schematic" class="board-scroll" hidden><div id="board" tabindex="0" aria-label="Powertrain mounting board. Select a part, then use arrow keys to move one mount."><svg id="connections" viewBox="0 0 1000 660" aria-label="Typed power and fluid connections"></svg><div id="mounts"></div><div id="nodes"></div></div></div><div class="board-hint">Orbit rotates the camera. Move parts drags a module to a mount. Select a drawer part, then click a pad to add or replace. Click a connection to unlatch.</div><div id="connection-message" class="status-message" role="status">Choose a preset or build from its supported topology.</div></div></div>
+        <div class="two-column"><section class="chart-card"><div class="panel-title">Selected module <span id="selected-id">NONE</span></div><div id="part-inspector">Select a part on the board.</div><div id="bench-port-controls" class="bench-port-controls" aria-label="Selected module connection controls"></div></section><section class="chart-card"><div class="panel-title">Energy inputs <span>ASSUMED</span></div><div id="network-inputs"></div><p id="network-description"></p><div id="network-results"></div></section></div>
+        <details class="wide-details"><summary>Supported networks</summary><p>The model evaluates seven architecture families. Compatible replacements, serial shafts and air ducts are supported. Tests are blocked when required paths are open or the network falls outside these families. Components use assumed efficiencies and illustrative dimensions.</p></details>
+        </div>
+      </section>
+
+      <section id="view-cycle" class="view" hidden>
+        <div class="page-heading"><div><h1>Turbojet cycle analysis</h1><p>Change pressure ratio, core airflow or temperature to see how thrust and energy use respond.</p></div><button class="primary" id="run-jet">Run cycle and save</button></div>
+        <div class="two-column">
+          <aside class="control-panel cycle-inputs"><div class="panel-title">Cycle inputs <span>SI</span></div><div id="jet-inputs"></div><details><summary>Assumptions and efficiencies</summary><div id="jet-assumptions"></div></details></aside>
+          <div class="chart-card"><div class="panel-title">Gas temperature through the core <span>K</span></div><div id="station-chart"></div></div>
+        </div>
+        <div id="jet-results" class="results-region" aria-live="polite"></div>
+      </section>
+
+      <section id="view-lab" class="view" hidden>
+        <div class="page-heading"><div><h1>Component lab</h1><p>Run a combustion, cooling, battery or driveline experiment.</p></div><button class="primary" id="run-solver">Run experiment</button></div>
+        <div class="solver-tabs" id="solver-tabs"></div><div class="scope-note">Each experiment uses its own inputs. Component results remain separate from the assembly test.</div>
+        <div class="lab-layout"><section class="control-panel"><div class="panel-title" id="solver-title"></div><p id="solver-description"></p><div id="solver-inputs"></div><a id="solver-source" target="_blank" rel="noopener">Source repository ↗</a></section><section class="chart-card solver-output"><div class="panel-title">Experiment readout <span id="solver-state">NOT RUN</span></div><div id="solver-results"><div class="empty-state"><span>⌁</span><h2>Make a prediction. Then test it.</h2><p>Adjust the inputs on the left and run the experiment. The measured solver runtime and library version will be saved with the result.</p></div></div></section></div>
+        <div class="solver-provenance" id="solver-provenance"></div>
+      </section>
+
+      <section id="view-history" class="view" hidden>
+        <div class="page-heading"><div><h1>Run notebook</h1><p>Select two runs of the same test to see what changed.</p></div><div class="button-group"><button class="small-button" id="export-csv">Export CSV</button><button class="primary" id="export-json">Export full JSON</button></div></div>
+        <div id="comparison" class="comparison"></div><div id="history-table"></div><p class="muted">Up to 100 runs are retained locally. Export important work. Clearing browser data removes local history.</p>
+      </section>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+  <script type="module" src="app.mjs"></script>
+</body></html>
